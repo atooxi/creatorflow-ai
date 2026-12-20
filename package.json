@@ -1,0 +1,29 @@
+{
+  "name": "creatorflow-ai",
+  "version": "0.1.0",
+  "description": "Open-source YouTube creator toolkit: titles, descriptions, hashtags, ideas, thumbnail text and a content workflow manager. Works offline in demo mode; optional OpenAI-compatible AI provider.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/generators.test.js tests/api.test.js",
+    "check": "node --check src/server.js && node --check src/generators.js && node --check src/ai.js && node --check src/store.js && node --check public/app.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "youtube",
+    "creator-tools",
+    "shorts",
+    "ai",
+    "open-source",
+    "darija",
+    "arabic"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
