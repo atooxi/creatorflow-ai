@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CreatorFlow AI — Open-Source YouTube Creator Toolkit</title>
+  <meta name="description" content="Generate YouTube titles, descriptions, hashtags, video ideas and thumbnail text in English, French, Arabic and Moroccan Darija — and manage your content workflow. Free, open source, works offline in demo mode." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ff0033'/%3E%3Cpath d='M38 30l34 20-34 20z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav">
+      <div class="brand"><span class="logo" aria-hidden="true">▶</span> CreatorFlow <span class="accent">AI</span></div>
+      <div class="nav-right">
+        <span id="modeBadge" class="badge" title="Demo mode needs no API key">Checking mode…</span>
+        <a class="ghost-link" href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </nav>
+    <h1>From idea to upload,<br /><span class="accent">without the repetitive parts.</span></h1>
+    <p class="sub">Titles, descriptions, hashtags, ideas and thumbnail text for Shorts, interviews, podcasts and long-form — in English, French, Arabic and Moroccan Darija. Free and open source. Demo mode works with no API key.</p>
+    <div class="lang-row">
+      <label for="globalLanguage">Output language</label>
+      <select id="globalLanguage">
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+        <option value="ar">العربية (Arabic)</option>
+        <option value="darija">الدارجة المغربية (Moroccan Darija)</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+    <div class="tabs" role="tablist" aria-label="Creator tools">
+      <button role="tab" aria-selected="true" data-tab="titles">✏️ Titles</button>
+      <button role="tab" aria-selected="false" data-tab="description">📝 Description &amp; tags</button>
+      <button role="tab" aria-selected="false" data-tab="ideas">💡 Ideas &amp; hooks</button>
+      <button role="tab" aria-selected="false" data-tab="thumbnail">🖼️ Thumbnail text</button>
+      <button role="tab" aria-selected="false" data-tab="workflow">🗂️ Workflow</button>
+    </div>
+
+    <p id="notice" class="notice" hidden></p>
+
+    <!-- Titles -->
+    <section id="panel-titles" class="panel">
+      <form id="titlesForm" class="card form">
+        <label>Video topic or main name
+          <input name="topic" required maxlength="300" placeholder="e.g. Britney Spears and Justin Timberlake documentary" />
+        </label>
+        <div class="grid2">
+          <label>Style
+            <select name="style">
+              <option value="curiosity">Curiosity</option>
+              <option value="story">Story</option>
+              <option value="howto">How-to / explained</option>
+              <option value="list">List / ranking</option>
+              <option value="bold">Bold statement</option>
+              <option value="question">Question</option>
+              <option value="mixed">Mixed</option>
+            </select>
+          </label>
+          <label>How many
+            <input name="count" type="number" min="1" max="20" value="8" />
+          </label>
+        </div>
+        <button class="primary" type="submit">Generate titles</button>
+        <p class="hint">Tip: lead with the most recognisable name. Keep titles honest — the video should deliver what the title promises.</p>
+      </form>
+      <div id="titlesResults" class="results" aria-live="polite"></div>
+    </section>
+
+    <!-- Description -->
+    <section id="panel-description" class="panel" hidden>
+      <form id="descriptionForm" class="card form">
+        <label>Video topic
+          <input name="topic" required maxlength="300" placeholder="e.g. Eminem reaches 400 million certified units" />
+        </label>
+        <div class="grid2">
+          <label>Category
+            <select name="category">
+              <option value="entertainment">Entertainment</option>
+              <option value="music">Music</option>
+              <option value="education">Education</option>
+              <option value="tech">Tech</option>
+              <option value="cooking">Cooking</option>
+              <option value="fitness">Fitness</option>
+              <option value="business">Business</option>
+              <option value="comedy">Comedy</option>
+              <option value="sports">Sports</option>
+              <option value="travel">Travel</option>
+            </select>
+          </label>
+          <label>Format
+            <select name="format">
+              <option value="shorts">Shorts</option>
+              <option value="long">Long-form</option>
+              <option value="podcast">Podcast</option>
+              <option value="interview">Interview</option>
+            </select>
+          </label>
+        </div>
+        <label>Extra keywords (comma separated, optional)
+          <input name="keywords" maxlength="500" placeholder="e.g. hip hop, RIAA, diamond album" />
+        </label>
+        <button class="primary" type="submit">Generate description</button>
+      </form>
+      <div id="descriptionResults" class="results" aria-live="polite"></div>
+    </section>
+
+    <!-- Ideas -->
+    <section id="panel-ideas" class="panel" hidden>
+      <form id="ideasForm" class="card form">
+        <label>Niche or personality
+          <input name="niche" required maxlength="300" placeholder="e.g. Shah Rukh Khan, Moroccan football, AI tools" />
+        </label>
+        <div class="grid2">
+          <label>Format
+            <select name="format">
+              <option value="shorts">Shorts</option>
+              <option value="long">Long-form</option>
+              <option value="podcast">Podcast</option>
+              <option value="interview">Interview</option>
+            </select>
+          </label>
+          <label>How many
+            <input name="count" type="number" min="1" max="12" value="6" />
+          </label>
+        </div>
+        <button class="primary" type="submit">Generate ideas</button>
+      </form>
+      <div id="ideasResults" class="results" aria-live="polite"></div>
+    </section>
+
+    <!-- Thumbnail -->
+    <section id="panel-thumbnail" class="panel" hidden>
+      <form id="thumbnailForm" class="card form">
+        <label>Video topic
+          <input name="topic" required maxlength="300" placeholder="e.g. Tom Cruise couch jump got a CEO fired" />
+        </label>
+        <label>How many
+          <input name="count" type="number" min="1" max="12" value="8" />
+        </label>
+        <button class="primary" type="submit">Suggest thumbnail text</button>
+        <p class="hint">Short wins: 2–4 big words, readable on a phone. Arabic and Darija options render right-to-left.</p>
+      </form>
+      <div id="thumbnailResults" class="results thumbs" aria-live="polite"></div>
+    </section>
+
+    <!-- Workflow -->
+    <section id="panel-workflow" class="panel" hidden>
+      <form id="projectForm" class="card form">
+        <label>New project title
+          <input name="title" required maxlength="200" placeholder="e.g. Britney documentary — She Wasn't Asked" />
+        </label>
+        <div class="grid2">
+          <label>Format
+            <select name="format">
+              <option value="shorts">Shorts</option>
+              <option value="long">Long-form</option>
+              <option value="podcast">Podcast</option>
+              <option value="interview">Interview</option>
+            </select>
+          </label>
+          <label>Status
+            <select name="status">
+              <option value="idea">Idea</option>
+              <option value="scripting">Scripting</option>
+              <option value="filming">Filming</option>
+              <option value="editing">Editing</option>
+              <option value="scheduled">Scheduled</option>
+              <option value="published">Published</option>
+            </select>
+          </label>
+        </div>
+        <label>Notes (optional)
+          <textarea name="notes" rows="2" maxlength="5000" placeholder="Hook, sources to check, publish date…"></textarea>
+        </label>
+        <button class="primary" type="submit">Add project</button>
+        <p class="hint">Saved content from the generators above can be attached to a project with “Save to workflow”. Projects are stored locally in <code>data/projects.json</code>.</p>
+      </form>
+      <div id="board" class="board" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>CreatorFlow AI is free and open source under the MIT license. Demo generators are template-based and never invent facts; connect your own AI provider in <code>.env</code> for model-generated text.</p>
+  </footer>
+
+  <dialog id="saveDialog">
+    <form method="dialog" id="saveForm">
+      <h3>Save to workflow</h3>
+      <p id="savePreview" class="save-preview"></p>
+      <label>Project
+        <select id="saveProjectSelect"></select>
+      </label>
+      <label>…or new project title
+        <input id="saveNewTitle" maxlength="200" placeholder="Leave empty to use the project above" />
+      </label>
+      <div class="dialog-actions">
+        <button value="cancel" formnovalidate>Cancel</button>
+        <button class="primary" id="saveConfirm" value="save">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
