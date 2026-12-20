@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" font-family="system-ui, 'Segoe UI', Roboto, 'Noto Sans Arabic', sans-serif">
+  <defs>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff0033"/><stop offset="1" stop-color="#ff7a18"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.85" cy="0" r="0.7">
+      <stop offset="0" stop-color="#ff0033" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ff0033" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="800" fill="#0b0b10"/>
+  <rect width="1280" height="800" fill="url(#glow)"/>
+  <rect x="90" y="42" width="40" height="40" rx="11" fill="url(#brand)"/>
+  <path d="M105 53l16 9-16 9z" fill="#fff"/>
+  <text x="142" y="70" font-size="24" font-weight="800" fill="#f4f4f8">CreatorFlow <tspan fill="#ff0033">AI</tspan></text>
+  <rect x="918" y="44" width="272" height="36" rx="18" fill="#15151f" stroke="#2a2a3d"/>
+  <text x="1054" y="68" font-size="15" fill="#a7a7bd" text-anchor="middle">Demo mode • no API key needed</text>
+
+  <text x="90" y="152" font-size="52" font-weight="800" fill="#f4f4f8" letter-spacing="-1">From idea to upload,</text>
+  <text x="90" y="212" font-size="52" font-weight="800" fill="#ff0033" letter-spacing="-1">without the repetitive parts.</text>
+  <text x="90" y="252" font-size="19" fill="#a7a7bd">Titles, descriptions, hashtags, ideas and thumbnail text — English, French, Arabic, Moroccan Darija.</text>
+
+  <g font-size="16" font-weight="600">
+    <rect x="90" y="292" width="128" height="44" rx="22" fill="url(#brand)"/>
+    <text x="154" y="320" fill="#fff" text-anchor="middle">✏️ Titles</text>
+    <rect x="230" y="292" width="212" height="44" rx="22" fill="#15151f" stroke="#2a2a3d"/>
+    <text x="336" y="320" fill="#a7a7bd" text-anchor="middle">📝 Description &amp; tags</text>
+    <rect x="454" y="292" width="168" height="44" rx="22" fill="#15151f" stroke="#2a2a3d"/>
+    <text x="538" y="320" fill="#a7a7bd" text-anchor="middle">💡 Ideas &amp; hooks</text>
+    <rect x="634" y="292" width="198" height="44" rx="22" fill="#15151f" stroke="#2a2a3d"/>
+    <text x="733" y="320" fill="#a7a7bd" text-anchor="middle">🖼️ Thumbnail text</text>
+    <rect x="844" y="292" width="148" height="44" rx="22" fill="#15151f" stroke="#2a2a3d"/>
+    <text x="918" y="320" fill="#a7a7bd" text-anchor="middle">🗂️ Workflow</text>
+  </g>
+
+  <rect x="90" y="360" width="1100" height="150" rx="16" fill="#15151f" stroke="#2a2a3d"/>
+  <text x="118" y="398" font-size="16" font-weight="600" fill="#f4f4f8">Video topic or main name</text>
+  <rect x="118" y="412" width="1044" height="46" rx="10" fill="#1c1c2a" stroke="#2a2a3d"/>
+  <text x="134" y="442" font-size="17" fill="#f4f4f8">Eminem — language: Moroccan Darija — style: Story</text>
+  <rect x="118" y="468" width="196" height="34" rx="10" fill="url(#brand)"/>
+  <text x="216" y="491" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">Generate titles</text>
+
+  <g font-size="21" fill="#f4f4f8">
+    <rect x="90" y="534" width="1100" height="66" rx="16" fill="#15151f" stroke="#2a2a3d"/>
+    <text x="1150" y="576" text-anchor="end">من الصفر للشهرة: قصة Eminem</text>
+    <rect x="90" y="614" width="1100" height="66" rx="16" fill="#15151f" stroke="#2a2a3d"/>
+    <text x="1150" y="656" text-anchor="end">الليلة لي ولّى فيها Eminem أسطورة</text>
+    <rect x="90" y="694" width="1100" height="66" rx="16" fill="#15151f" stroke="#2a2a3d"/>
+    <text x="1150" y="736" text-anchor="end">قبل الشهرة: البدايات ديال Eminem</text>
+  </g>
+  <g font-size="13" fill="#a7a7bd">
+    <text x="118" y="576">Copy • Save to workflow</text>
+    <text x="118" y="656">Copy • Save to workflow</text>
+    <text x="118" y="736">Copy • Save to workflow</text>
+  </g>
+</svg>
